@@ -1,0 +1,15 @@
+{
+  "name": "factcheck",
+  "version": "1.0.0",
+  "description": "فکت‌چک | راستی‌آزمایی اخبار با کانال‌های خبری تلگرام",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test/matcher.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

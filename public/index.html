@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فکت‌چک | راستی‌آزمایی اخبار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b16;
+    --bg2:#0b1120;
+    --card:rgba(255,255,255,.045);
+    --card-border:rgba(255,255,255,.09);
+    --text:#e8ecf5;
+    --muted:#9aa6bd;
+    --accent:#2dd4bf;
+    --accent2:#38bdf8;
+    --green:#34d399;
+    --lime:#a3e635;
+    --red:#f87171;
+    --amber:#fbbf24;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
+      radial-gradient(800px 500px at 10% 0%, rgba(56,189,248,.12), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.8;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 60px}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* هدر */
+  header.topbar{
+    display:flex;align-items:center;gap:14px;
+    padding:26px 0 10px;
+  }
+  .logo{
+    width:52px;height:52px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;
+    box-shadow:0 10px 30px rgba(45,212,191,.35);
+  }
+  .logo svg{width:30px;height:30px}
+  .brand h1{font-size:26px;font-weight:900;letter-spacing:-.5px}
+  .brand p{color:var(--muted);font-size:13px;margin-top:-4px}
+  .badge-demo{
+    margin-inline-start:auto;font-size:12px;color:#0b1120;background:var(--amber);
+    padding:4px 12px;border-radius:999px;font-weight:700;white-space:nowrap;
+  }
+
+  /* هیرو */
+  .hero{text-align:center;padding:34px 0 26px}
+  .hero h2{
+    font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.4;
+    background:linear-gradient(90deg,#fff,var(--accent) 60%,var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);max-width:620px;margin:12px auto 0;font-size:15px}
+
+  /* کارت ورودی */
+  .card{
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:var(--radius);padding:22px;backdrop-filter:blur(8px);
+  }
+  textarea{
+    width:100%;min-height:110px;resize:vertical;
+    background:rgba(0,0,0,.35);border:1px solid var(--card-border);
+    border-radius:14px;color:var(--text);padding:14px 16px;
+    font-family:inherit;font-size:16px;line-height:1.9;outline:none;transition:.2s;
+  }
+  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(45,212,191,.18)}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .samples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{
+    font-size:12.5px;color:var(--muted);border:1px solid var(--card-border);
+    background:rgba(255,255,255,.03);padding:5px 12px;border-radius:999px;cursor:pointer;transition:.2s;
+    font-family:inherit;
+  }
+  .chip:hover{color:var(--text);border-color:var(--accent);transform:translateY(-1px)}
+  .btn{
+    margin-inline-start:auto;border:none;cursor:pointer;font-family:inherit;
+    font-size:16px;font-weight:800;color:#06231f;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    padding:12px 30px;border-radius:14px;transition:.2s;
+    box-shadow:0 8px 24px rgba(45,212,191,.3);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(45,212,191,.4)}
+  .btn:disabled{opacity:.55;cursor:wait;transform:none}
+  .hint{font-size:12.5px;color:var(--muted)}
+  .spinner{
+    display:inline-block;width:16px;height:16px;border:2.5px solid rgba(6,35,31,.35);
+    border-top-color:#06231f;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-inline-end:6px;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* نتیجه */
+  #result{margin-top:22px;display:none}
+  #result.show{display:block;animation:fadeUp .45s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .demo-banner{
+    display:none;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);
+    color:#fde68a;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:16px;
+  }
+  .demo-banner.show{display:block}
+  .verdict-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .verdict-icon{
+    width:64px;height:64px;border-radius:20px;display:grid;place-items:center;
+    font-size:32px;font-weight:900;flex:0 0 auto;
+  }
+  .verdict-icon.real{background:rgba(52,211,153,.16);color:var(--green);border:1px solid rgba(52,211,153,.45)}
+  .verdict-icon.likely{background:rgba(163,230,53,.14);color:var(--lime);border:1px solid rgba(163,230,53,.45)}
+  .verdict-icon.fake{background:rgba(248,113,113,.14);color:var(--red);border:1px solid rgba(248,113,113,.45)}
+  .verdict-icon.unknown{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid rgba(251,191,36,.45)}
+  .verdict-title{font-size:26px;font-weight:900}
+  .verdict-title.real{color:var(--green)} .verdict-title.likely{color:var(--lime)}
+  .verdict-title.fake{color:var(--red)} .verdict-title.unknown{color:var(--amber)}
+  .conf{margin-top:18px}
+  .conf-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .conf-bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+  .conf-fill{height:100%;width:0;border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .conf-fill.real{background:linear-gradient(90deg,var(--green),var(--accent))}
+  .conf-fill.likely{background:linear-gradient(90deg,var(--lime),var(--green))}
+  .conf-fill.fake{background:linear-gradient(90deg,var(--red),#fb923c)}
+  .conf-fill.unknown{background:linear-gradient(90deg,var(--amber),#f59e0b)}
+  .summary{margin-top:16px;color:#d5dbe8;font-size:15px}
+  .ai-box{
+    margin-top:16px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35);
+    border-radius:14px;padding:14px 16px;font-size:14px;
+  }
+  .ai-box b{color:var(--accent2)}
+
+  /* شواهد */
+  .ev-title{margin:22px 0 10px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .ev{
+    border:1px solid var(--card-border);border-radius:14px;padding:14px 16px;margin-bottom:10px;
+    background:rgba(0,0,0,.25);
+  }
+  .ev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .ev-chan{font-weight:700;font-size:14px}
+  .ev-score{font-size:11.5px;background:rgba(45,212,191,.15);color:var(--accent);padding:2px 10px;border-radius:999px;font-weight:700}
+  .ev-debunk{font-size:11.5px;background:rgba(248,113,113,.15);color:var(--red);padding:2px 10px;border-radius:999px;font-weight:700}
+  .ev-link{margin-inline-start:auto;font-size:13px}
+  .ev-text{color:#c6cddc;font-size:14px;white-space:pre-wrap}
+  .no-ev{color:var(--muted);font-size:14px}
+
+  /* وضعیت کانال‌ها */
+  .ch-status{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ch-chip{
+    font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--card-border);
+    display:inline-flex;align-items:center;gap:6px;color:var(--muted);
+  }
+  .ch-chip.ok{color:#d5dbe8}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .ch-chip.ok .dot{background:var(--green)}
+
+  /* بخش‌ها */
+  section.block{margin-top:34px}
+  section.block h3{font-size:19px;font-weight:800;margin-bottom:12px}
+  .chan-list{display:flex;gap:10px;flex-wrap:wrap}
+  .chan-card{
+    flex:1 1 200px;border:1px solid var(--card-border);border-radius:14px;padding:14px 16px;
+    background:var(--card);transition:.2s;display:block;color:var(--text);
+  }
+  .chan-card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+  .chan-card b{font-size:15px}
+  .chan-card span{display:block;color:var(--muted);font-size:12.5px;direction:ltr;text-align:right}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .step{border:1px solid var(--card-border);border-radius:14px;padding:16px;background:var(--card)}
+  .step .num{
+    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06231f;margin-bottom:8px;
+  }
+  .step b{display:block;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:13.5px}
+
+  details.settings{margin-top:22px}
+  details.settings summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted);padding:6px 0}
+  details.settings summary:hover{color:var(--text)}
+  .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+  .set-grid label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px}
+  .set-grid input{
+    width:100%;background:rgba(0,0,0,.35);border:1px solid var(--card-border);border-radius:10px;
+    color:var(--text);padding:9px 12px;font-family:inherit;font-size:14px;outline:none;
+  }
+  .set-grid input:focus{border-color:var(--accent)}
+  .set-note{font-size:12px;color:var(--muted);margin-top:8px}
+
+  footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--card-border);padding-top:18px}
+  .err{
+    display:none;margin-top:14px;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);
+    color:#fecaca;border-radius:12px;padding:10px 14px;font-size:14px;
+  }
+  .err.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#06231f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>فکت‌چک</h1>
+      <p>راستی‌آزمایی خبر با کانال‌های خبری تلگرام</p>
+    </div>
+    <span class="badge-demo" id="demoBadge" style="display:none">حالت نمایشی</span>
+  </header>
+
+  <div class="hero">
+    <h2>این خبر اصله یا شایعه؟</h2>
+    <p>متن خبر رو بنویس؛ فکت‌چک اون رو با آخرین اخبار کانال‌های خبری تلگرام مقایسه می‌کنه و می‌گه چقدر احتمال واقعی بودن داره.</p>
+  </div>
+
+  <div class="card">
+    <textarea id="claim" placeholder="متن خبر رو اینجا بنویس… مثلاً: «قیمت بنزین افزایش پیدا کرده است»"></textarea>
+    <div class="samples" id="samples"></div>
+    <div class="row">
+      <label class="hint" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="forceDemo"> حالت نمایشی
+      </label>
+      <button class="btn" id="checkBtn">بررسی صحت خبر</button>
+    </div>
+    <div class="err" id="errBox"></div>
+  </div>
+
+  <div id="result" class="card">
+    <div class="demo-banner" id="demoBanner">
+      ⚠️ کانال‌های تلگرام در این لحظه در دسترس نیستند؛ نتیجه بر اساس دیتای نمایشی محاسبه شده است. روی اجرای محلی یا سرور معمولی، اخبار واقعی خوانده می‌شوند.
+    </div>
+    <div class="verdict-head">
+      <div class="verdict-icon" id="vIcon">?</div>
+      <div>
+        <div class="verdict-title" id="vTitle">—</div>
+        <div class="hint" id="vSub"></div>
+      </div>
+    </div>
+    <div class="conf">
+      <div class="conf-label"><span>اطمینان</span><span id="confPct">۰٪</span></div>
+      <div class="conf-bar"><div class="conf-fill" id="confFill"></div></div>
+    </div>
+    <p class="summary" id="summary"></p>
+    <div class="ai-box" id="aiBox" style="display:none"></div>
+
+    <div class="ev-title">📎 شواهد یافت‌شده</div>
+    <div id="evidence"></div>
+
+    <div class="ev-title">📡 وضعیت کانال‌های بررسی‌شده</div>
+    <div class="ch-status" id="chStatus"></div>
+  </div>
+
+  <section class="block">
+    <h3>کانال‌های خبری زیر نظر</h3>
+    <div class="chan-list" id="chanList"></div>
+  </section>
+
+  <section class="block">
+    <h3>فکت‌چک چطور کار می‌کند؟</h3>
+    <div class="steps">
+      <div class="step"><div class="num">۱</div><b>دریافت اخبار</b><p>آخرین پیام‌های کانال‌های خبری تلگرام (تسنیم، فارس، مهر، تابناک و…) خوانده می‌شود.</p></div>
+      <div class="step"><div class="num">۲</div><b>تطبیق متن</b><p>متن خبر با نرمال‌سازی فارسی (یکسان‌سازی ی/ک، ارقام و نیم‌فاصله) با پیام‌ها مقایسه و امتیازدهی می‌شود.</p></div>
+      <div class="step"><div class="num">۳</div><b>صدور حکم</b><p>اگر خبر در چند کانال معتبر بود «واقعی»، اگر نشانه تکذیب داشت «جعلی» و اگر هیچ‌جا نبود «تأیید نشد» اعلام می‌شود.</p></div>
+    </div>
+  </section>
+
+  <details class="settings">
+    <summary>⚙️ تنظیمات پیشرفته (تحلیل با هوش مصنوعی — اختیاری)</summary>
+    <div class="set-grid">
+      <div>
+        <label>آدرس API (OpenAI-compatible)</label>
+        <input id="aiBaseUrl" placeholder="https://api.openai.com/v1" dir="ltr">
+      </div>
+      <div>
+        <label>مدل</label>
+        <input id="aiModel" placeholder="gpt-4o-mini" dir="ltr">
+      </div>
+      <div>
+        <label>کلید API</label>
+        <input id="aiKey" type="password" placeholder="sk-…" dir="ltr">
+      </div>
+    </div>
+    <p class="set-note">کلید API فقط روی مرورگر شما ذخیره می‌شود و هنگام بررسی به سرور ارسال می‌گردد. اگر خالی بماند، فقط موتور تطبیق متن اجرا می‌شود.</p>
+  </details>
+
+  <footer>
+    فکت‌چک یک ابزار کمکی است و حکم قطعی نیست؛ برای تصمیم‌های مهم، منبع رسمی را هم بررسی کنید.<br>
+    ساخته‌شده با ❤️ برای راستی‌آزمایی اخبار فارسی
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const faNum = (n) => Number(n).toLocaleString('fa-IR');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SAMPLES = [
+  'رئیس‌جمهور گفت مذاکرات با آمریکا در مسیر درست پیش می‌رود',
+  'قیمت بنزین افزایش پیدا کرده است',
+  'سکه امامی به ۷۸ میلیون تومان رسید',
+  'ثبت‌نام کنکور سراسری آغاز شده است',
+  'ایران به سلاح هسته‌ای دست پیدا کرده است',
+];
+
+const VERDICTS = {
+  real:    { label: 'واقعی',            icon: '✓', cls: 'real' },
+  likely:  { label: 'احتمالاً واقعی',  icon: '?', cls: 'likely' },
+  fake:    { label: 'جعلی / شایعه',    icon: '✕', cls: 'fake' },
+  unknown: { label: 'تأیید نشد',       icon: '!', cls: 'unknown' },
+};
+
+// نمونه‌ها
+const samplesEl = $('samples');
+SAMPLES.forEach((s) => {
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.textContent = s;
+  b.onclick = () => { $('claim').value = s; $('claim').focus(); };
+  samplesEl.appendChild(b);
+});
+
+// کانال‌ها
+fetch('/api/channels').then(r => r.json()).then(({ channels }) => {
+  const list = $('chanList');
+  channels.forEach((c) => {
+    const a = document.createElement('a');
+    a.className = 'chan-card';
+    a.href = 'https://t.me/' + c.username;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = `<b>${esc(c.name)}</b><span>@${esc(c.username)}</span>`;
+    list.appendChild(a);
+  });
+}).catch(() => {});
+
+// تنظیمات AI از localStorage
+['aiBaseUrl', 'aiModel', 'aiKey'].forEach((id) => {
+  const v = localStorage.getItem('fc_' + id);
+  if (v) $(id).value = v;
+  $(id).addEventListener('change', () => localStorage.setItem('fc_' + id, $(id).value));
+});
+
+function showError(msg) {
+  const box = $('errBox');
+  box.textContent = msg;
+  box.classList.add('show');
+}
+function hideError() { $('errBox').classList.remove('show'); }
+
+async function check() {
+  const claim = $('claim').value.trim();
+  if (!claim) { showError('اول متن خبر را وارد کنید.'); return; }
+  hideError();
+  const btn = $('checkBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>در حال بررسی…';
+
+  try {
+    const res = await fetch('/api/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        claim,
+        demo: $('forceDemo').checked,
+        apiKey: $('aiKey').value.trim() || undefined,
+        aiBaseUrl: $('aiBaseUrl').value.trim() || undefined,
+        aiModel: $('aiModel').value.trim() || undefined,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'خطای سرور');
+    render(data);
+  } catch (e) {
+    showError('خطا در بررسی خبر: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'بررسی صحت خبر';
+  }
+}
+
+function render(data) {
+  const v = VERDICTS[data.verdict] || VERDICTS.unknown;
+  $('result').classList.add('show');
+  $('demoBanner').classList.toggle('show', !!data.demo);
+  $('demoBadge').style.display = data.demo ? 'inline-block' : 'none';
+
+  const icon = $('vIcon');
+  icon.textContent = v.icon;
+  icon.className = 'verdict-icon ' + v.cls;
+  const title = $('vTitle');
+  title.textContent = v.label;
+  title.className = 'verdict-title ' + v.cls;
+  $('vSub').textContent = 'بررسی‌شده در ' + faNum(data.channels.length) + ' کانال خبری';
+
+  const pct = Math.round((data.confidence || 0) * 100);
+  $('confPct').textContent = faNum(pct) + '٪';
+  const fill = $('confFill');
+  fill.className = 'conf-fill ' + v.cls;
+  fill.style.width = '0%';
+  requestAnimationFrame(() => setTimeout(() => { fill.style.width = pct + '%'; }, 60));
+
+  $('summary').textContent = data.summary || '';
+
+  // تحلیل AI
+  const aiBox = $('aiBox');
+  if (data.aiAnalysis) {
+    aiBox.style.display = 'block';
+    if (data.aiAnalysis.error) {
+      aiBox.innerHTML = '<b>تحلیل هوش مصنوعی:</b> ' + esc(data.aiAnalysis.error);
+    } else {
+      const av = VERDICTS[data.aiAnalysis.verdict];
+      aiBox.innerHTML = '<b>تحلیل هوش مصنوعی' + (av ? ' (' + esc(av.label) + ')' : '') + ':</b> ' + esc(data.aiAnalysis.explanation || '');
+    }
+  } else {
+    aiBox.style.display = 'none';
+  }
+
+  // شواهد
+  const ev = $('evidence');
+  ev.innerHTML = '';
+  if (!data.matches || !data.matches.length) {
+    ev.innerHTML = '<p class="no-ev">هیچ خبر مشابهی در کانال‌های بررسی‌شده پیدا نشد.</p>';
+  } else {
+    data.matches.forEach((m) => {
+      const div = document.createElement('div');
+      div.className = 'ev';
+      div.innerHTML = `
+        <div class="ev-head">
+          <span class="ev-chan">${esc(m.channel)}</span>
+          <span class="ev-score">شباهت ${faNum(Math.round(m.score * 100))}٪</span>
+          ${m.debunk ? '<span class="ev-debunk">نشانه تکذیب</span>' : ''}
+          <a class="ev-link" href="${esc(m.link)}" target="_blank" rel="noopener">مشاهده در تلگرام ↗</a>
+        </div>
+        <div class="ev-text">${esc(m.text)}</div>`;
+      ev.appendChild(div);
+    });
+  }
+
+  // وضعیت کانال‌ها
+  const cs = $('chStatus');
+  cs.innerHTML = '';
+  data.channels.forEach((c) => {
+    const s = document.createElement('span');
+    s.className = 'ch-chip' + (c.ok ? ' ok' : '');
+    s.innerHTML = `<span class="dot"></span>${esc(c.name)}${c.ok ? ' · ' + faNum(c.count) + ' خبر' : ' · در دسترس نیست'}`;
+    cs.appendChild(s);
+  });
+
+  $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('checkBtn').addEventListener('click', check);
+$('claim').addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') check();
+});
+</script>
+</body>
+</html>
